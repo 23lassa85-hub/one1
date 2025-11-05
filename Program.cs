@@ -6,17 +6,42 @@ class Program
     {
         double x, y;
 
+        Console.WriteLine("Программа проверяет логические выражения (без &&)");
         Console.Write("Введите x: ");
         x = Convert.ToDouble(Console.ReadLine());
 
         Console.Write("Введите y: ");
         y = Convert.ToDouble(Console.ReadLine());
 
-        bool a = !(x <= -5 && x > 5);
-        bool b = (y > -3.5 && y <= 8.1 && x != 0);
+        bool a;
+        if (!(x <= -5 && x > 5))  
+        {
+            a = true;
+        }
+        else
+        {
+            a = false;
+        }
+
+        bool b = false;
+
+        if (y > -3.5)
+        {
+            if (y <= 8.1)
+            {
+                if (x != 0)
+                {
+                    b = true;
+                }
+            }
+        }
 
         Console.WriteLine();
-        Console.WriteLine("a) !(x <= -5 && x > 5)  => " + a);
-        Console.WriteLine("b) (y > -3.5 && y <= 8.1 && x != 0) => " + b);
+        Console.WriteLine("Результаты:");
+        Console.WriteLine("a) " + a);
+        Console.WriteLine("b) " + b);
+
+        Console.WriteLine("\nНажмите любую клавишу для выхода...");
+        Console.ReadKey();
     }
 }
